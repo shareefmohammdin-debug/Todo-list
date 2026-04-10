@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo list</title>
+
+    <!-- IMPORT LIBARRY -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <!-- <link rel="stylesheet"href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add,delete,edit,check" /> -->
+    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,check,delete,edit,calendar_today" /> -->
+
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            background: rgb(30,0,77);
+            font-family: "Tajawal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .tasksCh{
+            background-color: #fff;
+            border-bottom: 1px solid black;
+            transition: 0.2s;
+        }
+        .done{
+            background: rgb(158,253,160);
+        }
+        .tasksCh:hover{
+            box-shadow: 0px 3px 14px rgba(97,97,97,0.843);
+        }
+        .all{
+            width: 100%;
+            /* height: 100vh; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .avry{
+            width: 60%;
+            /* height: 400px; */
+            margin-top: 110px;
+            background-color: rgb(239,239,239);
+            
+        }
+        button{
+            width: 31px;
+            height: 31px;
+            border-radius: 50%;
+            border: none;
+            display: flex;justify-content: center;align-items: center;
+        }
+        /* button:hover{
+            box-shadow: 0px 2px 5px rgba(77,77,77,0.843);
+        } */
+        button.addBut{
+            float: right;
+            margin-right: 5px;
+            background-color: #fff;
+            box-shadow: 0px 2px 3px rgb(35,35,35);
+            line-height: 0;
+            
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="all" style="direction: rtl;">
+
+        <div class="avry">
+
+            <div class="nav" style="background-color: rgb(92,52,155); width: 100%; text-align: center;">
+                <h2 style="display: inline;color: #fff;">مهامي</h2>
+                <button id="add-but" class="addBut">
+                    <span class="material-symbols-outlined">
+                        add
+                    </span>
+                </button>
+            </div>
+
+            <!-- TASKS -->
+            <div id="tasks" style="padding: 8px; ">
+
+                <div class="tasksCh" style="background-color: #fff;display: flex;justify-content: space-around;align-items: center;">
+                    <div class="task" style=" width: 70%;">
+                        <h2 >قراءة كتاب</h2>
+                        <DIV style="display: flex;align-items: center;">
+                            <span class="material-symbols-outlined">
+                                calendar_today
+                            </span>
+                            <span>
+                                17/11/2026
+                            </span>
+                        </DIV>
+                    </div>
+                    <div class="action" style=" width: 20%; display: flex;justify-content: space-between;align-items: center;">
+                        <button style="background-color: rgb(144,0,0);color: white;">
+                            <span class="material-symbols-outlined">
+                                delete
+                            </span>
+                        </button>
+
+                        <button style="background-color: rgb(0,150,30);color: white;">
+                            <span class="material-symbols-outlined">
+                                check
+                            </span>
+                        </button>
+
+                        <button style="background-color: rgba(0,16,197,0.692);color: white;">
+                            <span class="material-symbols-outlined">
+                                edit
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="tasksCh" style="background-color: #fff;display: flex;justify-content: space-around;align-items: center;">
+                    <div class="task" style=" width: 70%;">
+                        <h2 >قراءة كتاب</h2>
+                        <DIV style="display: flex;align-items: center;">
+                            <span class="material-symbols-outlined">
+                                calendar_today
+                            </span>
+                            <span>
+                                17/11/2026
+                            </span>
+                        </DIV>
+                    </div>
+                    <div class="action" style=" width: 20%; display: flex;justify-content: space-between;align-items: center;">
+                        <button style="background-color: rgb(144,0,0);color: white;">
+                            <span class="material-symbols-outlined">
+                                delete
+                            </span>
+                        </button>
+
+                        <button style="background-color: rgb(0,150,30);color: white;">
+                            <span class="material-symbols-outlined">
+                                check
+                            </span>
+                        </button>
+
+                        <button style="background-color: rgba(0,16,197,0.692);color: white;">
+                            <span class="material-symbols-outlined">
+                                edit
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <!--// TASKS //-->
+
+        </div>
+
+
+    </div>
+
+</body>
+
+<script>
+
+    let tasks = [
+        {
+            "total" : "قراءة كتاب",
+            "date" : "22/10/2030",
+            "isDone" : false  
+        },
+        {
+            "total" : "انهاء كورس جافا سكربت",
+            "date" : "22/10/2030",
+            "isDone" : false
+        },
+        {
+            "total" : "مشروف الجيم",
+            "date" : "22/10/2030",
+            "isDone" : true
+        }
+    ]
+    
+    reatLocal()
+
+    function reupdateTableTasks (){
+        document.getElementById("tasks").innerHTML = ""
+        let indexT = 0
+        for(task of tasks){
+            let content = 
+                `
+                    <div class="tasksCh ${task.isDone ? "done" : ""}" style="display: flex;justify-content: space-around;align-items: center;">
+                        <div class="task" style=" width: 70%;">
+                            <h2>${task.total}</h2>
+                            <DIV style="display: flex;align-items: center;">
+                                <span class="material-symbols-outlined">
+                                    calendar_today
+                                </span>
+                                <span style="font-size:16px;">
+                                    ${task.date}
+                                </span>
+                            </DIV>
+                        </div>
+                        <div class="action" style=" width: 20%; display: flex;justify-content: space-between;align-items: center;">
+                            <button onclick="deleteTask(${indexT})" style="background-color: rgb(144,0,0);color: white;">
+                                <span class="material-symbols-outlined">
+                                    delete
+                                </span>
+                            </button>
+
+                            ${task.isDone ? `
+                                <button onclick="changeIsdone(${indexT})" style="background-color:rgb(0,150,30) ;color: white;">
+                                    <span class="material-symbols-outlined">
+                                        check
+                                    </span>
+                                </button>
+                            ` : `
+                                <button onclick="changeIsdone(${indexT})" style="background-color:rgb(190,50,155) ;color: white;">
+                                    <span class="material-symbols-outlined">
+                                        cancel
+                                    </span>
+                                </button>
+                            `}
+                            
+
+                            <button onclick="newEdit(${indexT})" style="background-color: rgba(0,16,197,0.692);color: white;">
+                                <span class="material-symbols-outlined">
+                                    edit
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                `
+            document.getElementById("tasks").innerHTML += content
+            indexT++
+        }
+    }
+    
+    reupdateTableTasks()
+
+    document.getElementById("add-but").addEventListener("click",function(){
+
+        let addNew = prompt("اضافة مهمة جديده ") 
+        let date = new Date() 
+        let cal = date.getDay() + "/" + (date.getMonth()+1) + "/" + date.getFullYear() + " | " + date.getHours() + ":" + date.getMinutes()
+
+        let newTask = {
+            "total" : addNew,
+            "date" : cal,
+            "isDone" : false
+        }
+
+        tasks.push(newTask)
+        putInsiteLocalStorage()
+        reupdateTableTasks()
+    })
+
+    function deleteTask(index){
+        let isCon = confirm("هل انت متاكد من حزف مهمة: " + tasks[index].total)
+        
+        if (isCon == true){
+            tasks.splice(index,1)
+            putInsiteLocalStorage()
+            reupdateTableTasks()
+        }
+        
+    }
+    
+    function newEdit(index){
+
+        let task = tasks[index]
+        let newTotal = prompt("اضف التغيير هنا",task.total)
+
+        if(newTotal == null){
+            task.total = task.total
+        }else{
+            task.total = newTotal
+        }
+        putInsiteLocalStorage()
+        reupdateTableTasks()
+    }
+
+    function changeIsdone(index){
+        let task = tasks[index]
+        task.isDone = !task.isDone
+        putInsiteLocalStorage()
+        reupdateTableTasks()
+    }
+
+
+
+    // ============= LOCAL STORAGE ============ \\
+
+    function putInsiteLocalStorage(){
+        let arrToString = JSON.stringify(tasks)
+        localStorage.setItem("tasksLocal" , arrToString)
+    }
+
+    function reatLocal(){
+        let read = JSON.parse(localStorage.getItem("tasksLocal"))
+        tasks = read ?? []
+    }
+</script>
+
+</html>
